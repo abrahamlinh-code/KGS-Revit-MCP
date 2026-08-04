@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>BÁO CÁO AUDIT CHI TIẾT - SWAN LAKE VILLA</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1a1a1a; padding: 30px; background: #fff; }
+  h1 { font-size: 25px; color: #0b3d91; border-bottom: 3px solid #0b3d91; padding-bottom: 10px; margin-bottom: 5px; }
+  h2 { font-size: 19px; color: #fff; background: #0b3d91; padding: 8px 12px; border-radius: 4px; margin: 30px 0 12px; }
+  h3 { font-size: 16px; color: #0b3d91; margin: 20px 0 8px; border-left: 4px solid #0b3d91; padding-left: 8px; }
+  .subtitle { color: #555; font-size: 13px; margin-bottom: 20px; }
+  .summary-box { border: 2px solid #d32f2f; background: #fdecea; border-radius: 8px; padding: 14px; margin-bottom: 18px; }
+  .summary-box h4 { color: #d32f2f; font-size: 17px; }
+  .stats { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+  .stat-card { flex: 1; min-width: 120px; background: #f5f7fa; border-radius: 8px; padding: 12px; text-align: center; border: 1px solid #e0e0e0; }
+  .stat-card .num { font-size: 24px; font-weight: bold; }
+  .stat-card .label { font-size: 11px; color: #666; margin-top: 4px; }
+  .red { color: #d32f2f; } .orange { color: #f57c00; } .yellow { color: #b8860b; } .blue { color: #0b3d91; } .green { color: #2e7d32; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 12px; }
+  th { background: #0b3d91; color: #fff; padding: 7px; text-align: left; }
+  td { padding: 6px 7px; border-bottom: 1px solid #e0e0e0; vertical-align: top; }
+  tr:nth-child(even) { background: #f9fafc; }
+  .tag { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: bold; color: #fff; }
+  .tag-high { background: #d32f2f; } .tag-medium { background: #f57c00; } .tag-low { background: #b8860b; } .tag-ok { background: #2e7d32; }
+  .section { page-break-inside: avoid; }
+  ul { margin-left: 18px; font-size: 12px; }
+  li { margin-bottom: 3px; }
+  .ok-row { background: #e8f5e9 !important; }
+  .footer { margin-top: 28px; font-size: 10px; color: #999; text-align: center; border-top: 1px solid #ddd; padding-top: 8px; }
+</style>
+</head>
+<body>
+
+<h1>BÁO CÁO AUDIT CHI TIẾT MÔ HÌNH REVIT</h1>
+<div class="subtitle">Dự án: 062026-THỰC TẬP KGS-SWAN LAKE VILLA (Đồng Nai) | Công cụ: rvt-mcp (bimwright) v0.5.0 | Ngày: 04/08/2026 | Báo cáo v2</div>
+
+<div class="summary-box">
+  <h4>🔴 TỔNG QUAN: HIGH RISK</h4>
+  <p style="font-size:13px; margin-top:6px;">Tổng cộng <b>716 phát hiện</b> từ workflow audit + phân tích chi tiết Warnings/Overlap/View naming/Structural/MEP/Families.</p>
+</div>
+
+<div class="stats">
+  <div class="stat-card"><div class="num red">1</div><div class="label">High</div></div>
+  <div class="stat-card"><div class="num orange">594</div><div class="label">Medium</div></div>
+  <div class="stat-card"><div class="num yellow">121</div><div class="label">Low</div></div>
+  <div class="stat-card"><div class="num blue">716</div><div class="label">Tổng phát hiện</div></div>
+</div>
+
+<div class="section">
+<h2>🔴 1. CẢNH BÁO NGHIÊM TRỌNG (WARNINGS - 221)</h2>
+<h3>1.1 HIGH - Cầu thang vượt cao độ</h3>
+<table>
+  <tr><th>Element</th><th>Loại</th><th>Mô tả</th></tr>
+  <tr><td>3524589</td><td>Stair</td><td>"Stair top end exceeds or cannot reach the top elevation" - cầu thang không đạt/vượt cao độ tầng trên. <b>Phải sửa trước khi xuất bản vẽ.</b></td></tr>
+  <tr><td>3180500</td><td>Stair profile</td><td>Profile bậc thang phải có 1 loop - profile sai sẽ không hiển thị</td></tr>
+  <tr><td>3524589</td><td>Stair tread</td><td>Actual Tread Depth nhỏ hơn Minimum Tread Depth quy định</td></tr>
+</table>
+
+<h3>1.2 Chồng lấn (172 lỗi) - NGUY CƠ ROOM BOUNDARY SAI</h3>
+<table>
+  <tr><th>Loại chồng lấn</th><th>Số</th><th>Severity</th><th>Ví dụ element IDs</th></tr>
+  <tr><td>Tường chồng Room Separation Line</td><td>100</td><td><span class="tag tag-medium">MEDIUM</span></td><td>341343+2297344, 342206+2297529...</td></tr>
+  <tr><td>Room Separation Lines chồng nhau</td><td>50</td><td><span class="tag tag-medium">MEDIUM</span></td><td>2297344+2350979, 2297529+2350980...</td></tr>
+  <tr><td>Sàn chồng nhau</td><td>17</td><td><span class="tag tag-medium">MEDIUM</span></td><td>1714842+1715116, 1648078+2465790...</td></tr>
+  <tr><td>Tường chồng nhau</td><td>5</td><td><span class="tag tag-medium">MEDIUM</span></td><td>1709884+3556470, 2523532+3556470, 2552291+3553158 (cần Cut Geometry)</td></tr>
+</table>
+
+<h3>1.3 Chi tiết chồng lấn tường (phân tích bounding box - 4 cặp)</h3>
+<table>
+  <tr><th>Tường A</th><th>Tường B</th><th>Vùng chồng (x, y, z mm)</th></tr>
+  <tr><td>1. Tường T200 - Hatch xéo (341343)</td><td>3. Tường T80 - Hatch xéo (342206)</td><td>x=0-100, y=9020-9100, z=-50-3600</td></tr>
+  <tr><td>1. Tường T200 - Hatch xéo (341343)</td><td>1. Tường T200 - Hatch xéo (343690)</td><td>x=0-100, y=-100-100, z=0-3600</td></tr>
+  <tr><td>1. Tường T200 - Hatch xéo (341343)</td><td>3. Tường T80 - Hatch xéo (1714243)</td><td>x=-100-0, y=455-535, z=3550-3600</td></tr>
+  <tr><td>1. Tường T200 - Hatch xéo (341343)</td><td>3. Tường T80 - Hatch xéo (1941017)</td><td>x=-100-0, y=3665-3745, z=3550-3600</td></tr>
+</table>
+
+<h3>1.4 Trùng lặp dữ liệu (18 lỗi)</h3>
+<table>
+  <tr><th>Loại trùng</th><th>Số</th><th>Ví dụ</th></tr>
+  <tr><td>Trùng "Mark"</td><td>10</td><td>325644+2766749 (vật liệu), 1737812+3858435, 2523186+3364326</td></tr>
+  <tr><td>Trùng "Type Mark"</td><td>8</td><td>1653401+3200062, 1677034+1722893, 2731274+2758333</td></tr>
+</table>
+
+<h3>1.5 Cảnh báo khác (33)</h3>
+<table>
+  <tr><th>Loại</th><th>Số</th><th>Severity</th></tr>
+  <tr><td>Line trong sketch lệch trục</td><td>20</td><td><span class="tag tag-low">LOW</span></td></tr>
+  <tr><td>Element join nhưng không giao nhau</td><td>3</td><td><span class="tag tag-low">LOW</span></td></tr>
+  <tr><td>Insert xung đột tường đã join</td><td>2</td><td><span class="tag tag-low">LOW</span></td></tr>
+  <tr><td>Room separation line lệch trục</td><td>1</td><td><span class="tag tag-low">LOW</span></td></tr>
+  <tr><td>Element tách khỏi mặt phẳng</td><td>1</td><td><span class="tag tag-low">LOW</span></td></tr>
+  <tr><td>Wall + Room separation trong group</td><td>1</td><td><span class="tag tag-medium">MEDIUM</span></td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>🏠 2. FAMILIES (559 families)</h2>
+<table>
+  <tr><th>Vấn đề</th><th>Số lượng</th><th>Mức độ</th><th>Chi tiết</th></tr>
+  <tr><td>Family không được dùng (unused)</td><td>401</td><td><span class="tag tag-medium">MEDIUM</span></td><td>Nhiều nội thất/cửa/đèn không dùng. Nên purge giảm dung lượng.</td></tr>
+  <tr><td>Family in-place (vẽ tại chỗ)</td><td>38</td><td><span class="tag tag-medium">MEDIUM</span></td><td>37 "Generic Models" + 1 "san noi cau thang"</td></tr>
+  <tr><td><b>Tường vẽ bằng Generic Models</b></td><td>2</td><td><span class="tag tag-high">HIGH</span></td><td>Generic Models 2 (1789028) & Generic Models 5 (2151468) nằm trong category Walls - vẽ tường bằng khối 3D, không phải Basic Wall, không tham gia room boundary</td></tr>
+  <tr><td>Family quá nhiều types (>20)</td><td>4</td><td><span class="tag tag-low">LOW</span></td><td>Door-Flush (36), Door-1-Panel (36), Door-5-Panel (36), Door-Bullet-Resistant (25) - tất cả 0 instance dùng</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>📐 3. VIEWS (379 views)</h2>
+<h3>3.1 View chưa đặt lên sheet (33)</h3>
+<ul>
+  <li><b>3 view</b> "MẶT BẰNG BỐ TRÍ ĐÈN TƯỜNG - SÀN TẦNG 1/2/TRỆT"</li>
+  <li><b>3 view</b> "MẶT BẰNG BỐ TRÍ CÔNG TẮC , Ổ CẮM TẦNG 1/2/TRỆT"</li>
+  <li><b>2 view</b> "MẶT BẰNG/MẶT ĐỨNG - GA.01", "WA.12", "WA.14", "WA.03", "WA.04", "WA.07", "WA.08", "WA.13", "WA.15", "DA.04"</li>
+  <li><b>2 view</b> "Elevation Left/Right", "Plan Detail", "Legend 1", "CHI TIẾT LAN CAN SẮT", "CHI TIẾT TRỤ LAN CAN SẮT", "WC.04 MẶT CẮT A"</li>
+  <li><b>View</b> "Site", "TẦNG 1/2/4/MÁI", "VỈA HÈ" (3 bản), "{3D}"</li>
+</ul>
+
+<h3>3.2 View trùng tên (55 nhóm)</h3>
+<table>
+  <tr><th>Tên view trùng</th><th>Số bản</th></tr>
+  <tr><td>VỈA HÈ</td><td>3</td></tr>
+  <tr><td>CHI TIẾT MÁI ĐÓN 1</td><td>3</td></tr>
+  <tr><td>MẶT CẮT S1, S2, S3, S4, S5, S6 (mỗi cái)</td><td>2</td></tr>
+  <tr><td>MẶT ĐỨNG TRỤC A-D, 1-3, 3-1, D-A (mỗi cái)</td><td>2</td></tr>
+  <tr><td>CHI TIẾT WC 01, 02, 03, 04 (mỗi cái)</td><td>2</td></tr>
+  <tr><td>MẶT BẰNG HOÀN THIỆN TRẦN/TƯỜNG/SÀN (nhiều)</td><td>2</td></tr>
+  <tr><td>MẶT BẰNG ĐỊNH VỊ TƯỜNG/CỬA (nhiều)</td><td>2</td></tr>
+  <tr><td>Chi tiết cửa MẶT BẰNG/ĐỨNG - DA/GA/WA (nhiều)</td><td>2</td></tr>
+  <tr><td>TẦNG MÁI</td><td>2</td></tr>
+  <tr><td>+ 40 nhóm khác</td><td>2</td></tr>
+</table>
+
+<h3>3.3 Phân tích naming patterns (250 views)</h3>
+<ul>
+  <li>Không có pattern thống nhất áp đảo (dominant null)</li>
+  <li>Nhiều pattern nhỏ lẻ: "MẮT TRẦN TẦNG {NN} - CL{NN}", "MẶT CẮT S{NN} - BAN CÔNG {NN}", "WC.0X MẶT CẮT {Name}"...</li>
+  <li>Phát hiện lỗi chính tả: "MẮT TRẦN" (thiếu chữ Ặ), "MẶT BẰNG BỐ TRÍ CÔNG TẮC , Ổ CẮM TẦNG TRỆT TỔNG THẾ" (THẾ thay vì THỂ)</li>
+  <li>Nhiều view tên tiếng Anh chưa đồng bộ: "Elevation Left/Right", "Plan Detail", "Legend 1", "{3D}", "Site"</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>📊 4. SCHEDULES (32)</h2>
+<p style="font-size:13px;">✅ 27 đã đặt sheet | ✅ 0 schedule trống | ✅ Không có vấn đề</p>
+</div>
+
+<div class="section">
+<h2>🛠️ 5. MEP (35 element kiểm tra)</h2>
+<table>
+  <tr><th>Thiết bị</th><th>Category</th><th>Connector hở</th><th>Mức độ</th></tr>
+  <tr><td>PG_BomTangAp (bơm tăng áp)</td><td>Mechanical Equipment</td><td>2</td><td><span class="tag tag-medium">MEDIUM</span></td></tr>
+  <tr><td>hop dien 1 (hộp điện)</td><td>Electrical Equipment</td><td>1</td><td><span class="tag tag-medium">MEDIUM</span></td></tr>
+</table>
+<p style="font-size:13px;">✅ 33/35 element MEP khác kết nối tốt.</p>
+</div>
+
+<div class="section">
+<h2>🏗️ 6. KẾT CẤU (100 element kiểm tra)</h2>
+<table>
+  <tr><th>Hạng mục</th><th>Số element</th><th>Trạng thái join</th><th>Đánh giá</th></tr>
+  <tr class="ok-row"><td>Dầm bê tông (200x300, 200x280, 200x350, 250x350, 200x450)</td><td>73</td><td>Mỗi dầm join 1-8 element</td><td><span class="tag tag-ok">✅ TỐT</span></td></tr>
+  <tr class="ok-row"><td>Cột bê tông (200x200, 200x300, 220x250, 235x300)</td><td>27</td><td>Mỗi cột join 2-8 element</td><td><span class="tag tag-ok">✅ TỐT</span></td></tr>
+</table>
+<p style="font-size:13px;">✅ Kết cấu cột - dầm được join đầy đủ, không phát hiện element bị lẻ (joined_count ≥ 1). Điểm sáng của dự án.</p>
+</div>
+
+<div class="section">
+<h2>🛠️ ĐỀ XUẤT XỬ LÝ ƯU TIÊN</h2>
+<table>
+  <tr><th>Ưu tiên</th><th>Vấn đề</th><th>Số lượng</th><th>Hành động</th></tr>
+  <tr><td><span class="tag tag-high">1</span></td><td>Cầu thang vượt cao độ / tread depth</td><td>2</td><td>Sửa cầu thang 3524589 trước khi xuất bản</td></tr>
+  <tr><td><span class="tag tag-high">2</span></td><td>Tường vẽ bằng Generic Models</td><td>2</td><td>Chuyển sang Basic Wall đúng type hoặc xóa</td></tr>
+  <tr><td><span class="tag tag-medium">3</span></td><td>Tường chồng Room Separation Line</td><td>100</td><td>Xóa/sửa room separation lines</td></tr>
+  <tr><td><span class="tag tag-medium">4</span></td><td>Room Separation Lines chồng nhau</td><td>50</td><td>Xóa line trùng</td></tr>
+  <tr><td><span class="tag tag-medium">5</span></td><td>Sàn chồng nhau</td><td>17</td><td>Điều chỉnh biên sàn</td></tr>
+  <tr><td><span class="tag tag-medium">6</span></td><td>Tường chồng nhau</td><td>5</td><td>Dùng Cut Geometry</td></tr>
+  <tr><td><span class="tag tag-medium">7</span></td><td>401 family unused</td><td>401</td><td>Purge để giảm dung lượng file</td></tr>
+  <tr><td><span class="tag tag-medium">8</span></td><td>Trùng Mark / Type Mark</td><td>18</td><td>Đổi sang giá trị duy nhất</td></tr>
+  <tr><td><span class="tag tag-medium">9</span></td><td>MEP disconnect</td><td>2</td><td>Nối lại connector</td></tr>
+  <tr><td><span class="tag tag-low">10</span></td><td>33 view chưa đặt sheet</td><td>33</td><td>Đặt lên sheet</td></tr>
+  <tr><td><span class="tag tag-low">11</span></td><td>55 nhóm view trùng tên</td><td>55</td><td>Đổi tên duy nhất</td></tr>
+  <tr><td><span class="tag tag-low">12</span></td><td>Lỗi chính tả view naming + view tiếng Anh</td><td>~10</td><td>Chuẩn hóa tên view theo pattern</td></tr>
+</table>
+</div>
+
+<div class="footer">
+  Báo cáo v2 được tạo tự động bởi rvt-mcp (bimwright) v0.5.0 | Dự án: 062026-THỰC TẬP KGS-SWAN LAKE VILLA | 04/08/2026
+</div>
+
+</body>
+</html>
