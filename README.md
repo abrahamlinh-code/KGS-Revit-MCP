@@ -1,20 +1,34 @@
 # KGS-Revit-MCP
 
-**Bộ MCP Server kết nối AI với Autodesk Revit** - dành cho KGS Architecture.
+**Project trung tâm phát triển MCP Server kết nối AI với Autodesk Revit** - dành cho KGS Architecture.
 
-## 📦 Tổng quan
+Repo này là nơi **code và update** toàn bộ bộ MCP Revit, gộp source của 3 repo MCP server hàng đầu.
 
-Bộ công cụ này cho phép AI (Claude, Cline, Codex...) điều khiển Autodesk Revit thông qua Model Context Protocol (MCP). Gồm 3 MCP server bổ sung cho nhau:
+## 📦 Cấu trúc project
 
-| MCP Server | Nguồn | Tools | Điểm mạnh |
-|-----------|-------|-------|-----------|
-| `mcp-server-for-revit` | [mcp-servers-for-revit](https://github.com/mcp-servers-for-revit/mcp-servers-for-revit) | 23 | Cơ bản, ổn định |
-| `rvt-mcp` | [bimwright/rvt-mcp](https://github.com/bimwright/rvt-mcp) | 220 | Audit, materials, families, export |
-| `revit-mcp-shuotao` | [shuotao/REVIT_MCP_study](https://github.com/shuotao/REVIT_MCP_study) | 167 | Clash detection, compliance |
+```
+KGS-Revit-MCP/
+├── mcp-servers-for-revit/   # Bản chính hãng (23 tools) - TypeScript + C#
+├── rvt-mcp/                 # bimwright (220 tools) - C# .NET 8
+├── REVIT_MCP_study/         # shuotao (167 tools) - Node.js + C#
+├── audit/                   # Báo cáo audit
+│   ├── audit-report.pdf
+│   └── audit-report.html
+├── docs/                    # Tài liệu nội bộ KGS
+└── README.md
+```
 
-## 🚀 Cài đặt
+## 🧩 3 MCP Server
 
-### 1. mcp-server-for-revit (bản chính hãng)
+| Thư mục | Nguồn | Tools | Điểm mạnh |
+|---------|-------|-------|-----------|
+| `mcp-servers-for-revit/` | [mcp-servers-for-revit](https://github.com/mcp-servers-for-revit/mcp-servers-for-revit) | 23 | Cơ bản, ổn định |
+| `rvt-mcp/` | [bimwright/rvt-mcp](https://github.com/bimwright/rvt-mcp) | 220 | Audit, materials, families, export |
+| `REVIT_MCP_study/` | [shuotao/REVIT_MCP_study](https://github.com/shuotao/REVIT_MCP_study) | 167 | Clash detection, compliance |
+
+## 🚀 Cài đặt từng MCP
+
+### 1. mcp-servers-for-revit (bản chính hãng)
 
 **Plugin Revit:** Tải release ZIP từ [Releases](https://github.com/mcp-servers-for-revit/mcp-servers-for-revit/releases) → giải nén vào `%AppData%\Autodesk\Revit\Addins\<version>\`
 
@@ -36,10 +50,9 @@ powershell -ExecutionPolicy Bypass -File "$dir\install.ps1"
 
 Hỗ trợ Revit 2022-2027. Server cài tại `%LOCALAPPDATA%\RvtMcp\rvt\server\<version>\rvt-mcp.exe`.
 
-### 3. revit-mcp-shuotao (clash detection)
+### 3. REVIT_MCP_study (shuotao - clash detection)
 
 ```powershell
-git clone https://github.com/shuotao/REVIT_MCP_study.git
 cd REVIT_MCP_study
 powershell -ExecutionPolicy Bypass -File scripts/setup.ps1 -NonInteractive -RevitVersions "2026"
 ```
@@ -81,16 +94,12 @@ Xem báo cáo audit chi tiết dự án **Swan Lake Villa** trong thư mục [`a
 - `audit-report.pdf` - Báo cáo PDF
 - `audit-report.html` - Báo cáo HTML (chỉnh sửa được)
 
-## 📁 Cấu trúc
+## 🔧 Phát triển
 
-```
-KGS-Revit-MCP/
-├── audit/               # Báo cáo audit
-│   ├── audit-report.pdf
-│   └── audit-report.html
-├── docs/                # Tài liệu
-└── README.md
-```
+Để code/update, mở thư mục tương ứng và build:
+- `mcp-servers-for-revit/` → `dotnet build` (plugin) + `npm run build` (server)
+- `rvt-mcp/` → `dotnet build` (xem docs/ARCHITECTURE.md)
+- `REVIT_MCP_study/` → `dotnet build -c Release.R26` (plugin) + `npm run build` (server)
 
 ## 📄 License
 
