@@ -1,0 +1,11 @@
+{
+  "type": "extension",
+  "name": "KGS Plugin",
+  "description": "KGS Architecture - Revit MCP & Audit Tools",
+  "author": "KGS Architecture",
+  "version": "1.0.0",
+  "website": "https://github.com/abrahamlinh-code/KGS-Revit-MCP",
+  "templates": [
+    "pushbutton"
+  ]
+}
